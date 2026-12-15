@@ -213,7 +213,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);f
 .pp-av{position:absolute;inset:11px;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--sz)*.5);line-height:1;
   background:radial-gradient(circle at 38% 30%,color-mix(in srgb,var(--jade) 38%,var(--panel)),var(--panel) 72%);
   box-shadow:inset 0 0 28px #0006,0 12px 40px color-mix(in srgb,var(--jade) 35%,transparent)}
-.pp-medal::after{border-color:color-mix(in srgb,var(--fc,var(--gold)) 55%,transparent)}.pp-av img,.ibtn.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.ibtn.avatar{overflow:visible}.pp-pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pp-pick .btn{padding:10px 14px;font-size:14px}.pp-frs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:380px}.pp-frs button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--body);font:600 12px Arial,sans-serif}.pp-frs i{display:block;width:100%;aspect-ratio:1;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));transition:transform .15s}.pp-frs button.on i{transform:scale(1.08)}.pp-frs button.on span{color:var(--gold2)}.fxwrap{position:absolute;inset:0;pointer-events:none;font-size:var(--fs0)}.fx{position:absolute;inset:0}.p{position:absolute;transform:translate(-50%,-50%);line-height:1;font-weight:400;font-style:normal;pointer-events:none}
+.pp-medal::after{border-color:color-mix(in srgb,var(--fc,var(--gold)) 55%,transparent)}.pp-av img,.ibtn.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.ibtn.avatar{overflow:visible}
+.topbar .ibtn.avatar{box-sizing:border-box;width:44px;height:44px;min-width:44px;flex:0 0 44px;padding:0;position:relative;overflow:hidden;border-radius:50%}
+.topbar .ibtn.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}.pp-pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pp-pick .btn{padding:10px 14px;font-size:14px}.pp-frs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:380px}.pp-frs button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--body);font:600 12px Arial,sans-serif}.pp-frs i{display:block;width:100%;aspect-ratio:1;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));transition:transform .15s}.pp-frs button.on i{transform:scale(1.08)}.pp-frs button.on span{color:var(--gold2)}.fxwrap{position:absolute;inset:0;pointer-events:none;font-size:var(--fs0)}.fx{position:absolute;inset:0}.p{position:absolute;transform:translate(-50%,-50%);line-height:1;font-weight:400;font-style:normal;pointer-events:none}
 .p.tw{animation:fxTw 1.6s ease-in-out infinite}.p.fl{animation:fxFl .9s ease-in-out infinite}.p.bolt{animation:fxBolt 1.4s steps(1) infinite}.p.fall{animation:fxFall 3.2s ease-in-out infinite}
 .p.ball{width:1.1em;height:1.1em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7b0,#ffb020 40%,#ff3d00 72%);box-shadow:0 0 .9em .2em #ff6a00,-1em 0 .8em -.25em #ff6a0099}
 @keyframes fxSpin{to{transform:rotate(360deg)}}@keyframes fxTw{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.6)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
@@ -261,6 +263,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);f
 .pp-sec .bar{height:10px}
 .pp-avs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:380px}
 .pp-avs button{aspect-ratio:1;border-radius:50%;font-size:clamp(26px,8vw,34px);background:var(--card);border:1px solid var(--line);display:grid;place-items:center;transition:transform .15s,border-color .15s}
+.pp-avs button[hidden]{display:none}
+.pp-avs #ppGalBtn{position:relative;overflow:hidden;padding:0}
+.pp-avs #ppGalBtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .pp-avs button:hover{border-color:var(--gold)}
 .pp-avs button:active{transform:scale(.92)}
 .pp-avs button.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--jade) 22%,var(--card))}
@@ -673,6 +678,7 @@ function openProfile(){
   const p=$("profPage"),keep=profOpen(),t=tier(),pct=t.next?Math.min(100,Math.round((read.size-t.min)/(t.next-t.min)*100)):100,cur=TIERS.indexOf(t);
   const nm=keep&&$("ppName")?$("ppName").value:prof.name;
   ppAv=keep&&ppAv?ppAv:prof.av;ppImg=keep&&ppImg!==null?ppImg:(prof.img||"");ppFr=keep&&ppFr!==null?ppFr:(prof.fr||0);
+  let ppGal=ppImg||prof.gal||"";
   $("ppRoot").innerHTML=`<header class="pp-top"><button class="pp-back" id="ppBack" aria-label="Tutup profil">‹ <span>Kembali</span></button><h1 id="ppTitle">Profil Kultivator</h1></header>
   <div class="pp-in">
     <section class="pp-hero">
@@ -690,19 +696,19 @@ function openProfile(){
       <section class="pp-sec"><h2>Jalan kultivasi</h2>
         <ul class="pp-tl">${TIERS.map((x,k)=>`<li class="${k<cur?"done":k===cur?"now":"lock"}"><span class="n">${k<cur?"✓":k===cur?"●":"🔒"}</span><div><b>${x.n}</b><small>Tingkat ${k+1} · ${x.next?x.min+"–"+(x.next-1):x.min+"+"} artikel dibaca</small></div><em>${k<cur?"Tercapai":k===cur?"Sekarang":x.min-read.size+" artikel lagi"}</em></li>`).join("")}</ul>
       </section>
-      <section class="pp-sec"><h2>Avatar</h2><div class="pp-avs">${AVS.map(a=>`<button type="button" data-pav="${a}" aria-label="${a}" class="${a===ppAv&&!ppImg?"on":""}">${a}</button>`).join("")}</div><div class="pp-pick"><button type="button" class="btn secondary" id="ppPick">📷 Pilih dari galeri</button><button type="button" class="btn secondary" id="ppDel"${ppImg?"":" hidden"}>Hapus foto</button></div><input type="file" id="ppFile" accept="image/*" hidden></section>
+      <section class="pp-sec"><h2>Avatar</h2><div class="pp-avs"><button type="button" id="ppGalBtn" aria-label="Foto dari galeri" class="${ppImg?"on":""}"${ppGal?"":" hidden"}>${ppGal?`<img src="${ppGal}" alt="">`:""}</button>${AVS.map(a=>`<button type="button" data-pav="${a}" aria-label="${a}" class="${a===ppAv&&!ppImg?"on":""}">${a}</button>`).join("")}</div><div class="pp-pick"><button type="button" class="btn secondary" id="ppPick">${ppImg?"📷 Ganti foto":"📷 Pilih dari galeri"}</button></div><input type="file" id="ppFile" accept="image/*" hidden></section>
       <section class="pp-sec"><h2>Bingkai</h2><div class="pp-frs">${FRS.map((f,i)=>`<button type="button" data-pfr="${i}" class="${i===ppFr?"on":""}"><div class="pp-fp" style="--fs0:9px"><i style="background:${f.bg}"></i><span class="fxwrap">${fxHTML(i)}</span></div><span>${f.n}</span></button>`).join("")}</div></section>
       <section class="pp-sync">${gBox()}</section>
     </div>
   </div>
   <div class="pp-savebar"><div><button class="btn" id="ppSave">Simpan profil</button></div></div>`;
-  const paint=()=>{const a=$("ppAv");a.innerHTML=ppImg?`<img src="${ppImg}" alt="">`:ppAv;a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");$("ppRing").style.background=FRS[ppFr].bg;$("ppFx").innerHTML=fxHTML(ppFr);$("ppMedal").style.setProperty("--fc",FRS[ppFr].c);$("ppDel").hidden=!ppImg;$("ppRoot").querySelectorAll("[data-pav]").forEach(x=>x.classList.toggle("on",!ppImg&&x.dataset.pav===ppAv));$("ppRoot").querySelectorAll("[data-pfr]").forEach(x=>x.classList.toggle("on",+x.dataset.pfr===ppFr))};
+  const paint=()=>{const a=$("ppAv");a.innerHTML=ppImg?`<img src="${ppImg}" alt="">`:ppAv;a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop");$("ppRing").style.background=FRS[ppFr].bg;$("ppFx").innerHTML=fxHTML(ppFr);$("ppMedal").style.setProperty("--fc",FRS[ppFr].c);$("ppPick").textContent=ppImg?"📷 Ganti foto":"📷 Pilih dari galeri";const g=$("ppGalBtn");g.hidden=!ppGal;g.innerHTML=ppGal?`<img src="${ppGal}" alt="">`:"";g.classList.toggle("on",!!ppImg);$("ppRoot").querySelectorAll("[data-pav]").forEach(x=>x.classList.toggle("on",!ppImg&&x.dataset.pav===ppAv));$("ppRoot").querySelectorAll("[data-pfr]").forEach(x=>x.classList.toggle("on",+x.dataset.pfr===ppFr))};
   $("ppRoot").querySelectorAll("[data-pav]").forEach(b=>b.onclick=()=>{ppAv=b.dataset.pav;ppImg="";paint()});
   $("ppRoot").querySelectorAll("[data-pfr]").forEach(b=>b.onclick=()=>{ppFr=+b.dataset.pfr;paint()});
   $("ppPick").onclick=()=>$("ppFile").click();
-  $("ppDel").onclick=()=>{ppImg="";paint()};
-  $("ppFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const S=256,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);ppImg=c.toDataURL("image/jpeg",.82);paint()};im.onerror=()=>toast("Gambar tidak bisa dibaca");im.src=r.result};r.readAsDataURL(f);e.target.value=""};
-  const save=()=>{prof.name=$("ppName").value.trim()||"Kultivator Baru";prof.av=ppAv;prof.img=ppImg||"";prof.fr=ppFr;saveAll();render();closeProf();toast("Profil diperbarui")};
+  $("ppGalBtn").onclick=()=>{ppImg=ppGal;paint()};
+  $("ppFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>cropPhoto(im,u=>{ppImg=ppGal=u;paint()});im.onerror=()=>toast("Gambar tidak bisa dibaca");im.src=r.result};r.readAsDataURL(f);e.target.value=""};
+  const save=()=>{prof.name=$("ppName").value.trim()||"Kultivator Baru";prof.av=ppAv;prof.img=ppImg||"";prof.gal=ppGal;prof.fr=ppFr;saveAll();render();closeProf();toast("Profil diperbarui")};
   $("ppSave").onclick=save;
   $("ppName").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();save()}};
   $("ppBack").onclick=closeProf;
@@ -1843,6 +1849,33 @@ pg.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cmIn"){e.pr
 
 <script>
 addEventListener("load",()=>{const m=location.hash.match(/^#artikel-(.+)$/);if(!m)return;const a=articles.find(x=>String(x.id)===decodeURIComponent(m[1]));if(a)openArticle(a.id)});
+</script>
+<style>
+#cropWrap{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85)}
+.crBox{width:min(92vw,360px);max-height:96%;overflow:auto;box-sizing:border-box;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--gold);color:var(--gold2);text-align:center}
+.crBox canvas{width:100%;max-width:280px;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);touch-action:none;cursor:grab;display:block;margin:12px auto;box-sizing:border-box}
+.crBox input{width:100%;accent-color:var(--gold)}
+.crRow{display:flex;gap:10px;justify-content:center;margin-top:12px}
+</style>
+<script>
+function cropPhoto(im,done){
+  const W=560,m=Math.min(im.width,im.height);let z=1,x=im.width/2,y=im.height/2;
+  const w=document.createElement("div");w.id="cropWrap";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+  w.innerHTML='<div class="crBox"><b>Atur foto</b><br><small>Geser foto, cubit atau pakai slider untuk memperbesar</small><canvas width="'+W+'" height="'+W+'"></canvas><input type="range" min="1" max="6" step="0.01" value="1" aria-label="Perbesar"><div class="crRow"><button type="button" class="btn secondary" data-c="no">Batal</button><button type="button" class="btn" data-c="ok">Pakai foto</button></div></div>';
+  document.body.appendChild(w);
+  const c=w.querySelector("canvas"),g=c.getContext("2d"),r=w.querySelector("input"),P=new Map();
+  const draw=()=>{const d=m/z;x=Math.min(Math.max(x,d/2),im.width-d/2);y=Math.min(Math.max(y,d/2),im.height-d/2);g.clearRect(0,0,W,W);g.drawImage(im,x-d/2,y-d/2,d,d,0,0,W,W)};
+  const zoom=v=>{z=Math.min(6,Math.max(1,v));r.value=z;draw()};
+  const dist=()=>{const [a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+  r.oninput=()=>zoom(+r.value);
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+  c.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const old=P.size===2?dist():0,dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+    if(P.size===2){if(old)zoom(z*dist()/old)}else{const k=m/z/c.clientWidth;x-=dx*k;y-=dy*k;draw()}};
+  c.onpointerup=c.onpointercancel=e=>P.delete(e.pointerId);
+  w.addEventListener("click",e=>{e.stopPropagation();const t=e.target.closest("[data-c]");if(!t)return;
+    if(t.dataset.c==="ok"){const o=document.createElement("canvas");o.width=o.height=256;o.getContext("2d").drawImage(c,0,0,256,256);done(o.toDataURL("image/jpeg",.85))}
+    w.remove()});
+  draw()}
 </script>
 </body>
 </html>
